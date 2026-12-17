@@ -185,6 +185,14 @@ class IntentoAcceso(models.Model):
         on_delete=models.PROTECT,
         related_name="intentos",
     )
+    invitacion = models.ForeignKey(
+        InvitacionQR,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="intentos",
+    )
+    referencia_qr = models.CharField(max_length=40, blank=True)
     medio = models.CharField(max_length=10, choices=MEDIO_CHOICES, default="MOVIL")
     fecha = models.DateTimeField(auto_now_add=True)
     resultado = models.CharField(max_length=15, choices=RESULTADO_CHOICES)
